@@ -50,9 +50,7 @@ In this step, we specify the following metadata about each dataset:
     1. Number of columns, which is equal to the number of columns defined in the list.
     2. The name of each column.
     3. The datatype for each column.
-    4. The (integer) ID of the party who owns the data. The particular ID is unimportant, so long as all data owned 
-    by the same organization possesses the same ID, and that all data with different owners doesn't have the same ID. 
-    A convention is to just use the numbers `1, ..., n` with `n` equal to the number of unique data holders.
+    4. The (integer) ID of the party who owns the data. The particular ID is unimportant, so long as all data owned by the same organization possesses the same ID, and that all data with different owners doesn't have the same ID. A convention is to just use the numbers `1, ..., n` with `n` equal to the number of unique data holders.
 
 
 ### Step 2: convert input relations to Create nodes
