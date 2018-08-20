@@ -16,10 +16,9 @@ When a Spark cluster is available, Conclave is able to generate efficient PySpar
 
 ### Obliv-C
 
-[Obliv-C](https://github.com/samee/obliv-c) is GCC wrapper that implements Yao's Garbled Circuit Protocol [TODO -- CITATION]. 
-Obliv-C makes writing MPC workflows for two-party MPC very simple for developers familiar with C. Conclave is 
-currently limited to Obliv-C for MPC computations.
+[Obliv-C](https://github.com/samee/obliv-c) is GCC wrapper that implements [Yao's Garbled Circuit Protocol](https://en.wikipedia.org/wiki/Garbled_circuit). 
+Obliv-C makes writing MPC workflows for two-party MPC very simple for developers familiar with C.
 
-### Future Work: JIFF
+### JIFF
 
-JIFF (JavaScript Implementation of Federated Functionalities) [TODO -- citation and verify acronym]
+[JIFF](https://github.com/multiparty/jiff) 
