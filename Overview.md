@@ -5,7 +5,7 @@ execution is detailed below.
 
 ### 1. User submits workflow.
 
-Conclave jobs are dispatched via Conclave-Web, where they will be provided with a list of datasets to compute over.
+Conclave jobs are dispatched via Conclave-Web. A user simply identifies the Swift endpoints for the data that they would like to compute over, uploads a protocol, and hits Compute. Then, a Conclave Pod will be launched in the appropriate OpenShift project for each dataset in the computation. These pods will communicate throughout the process, and a single compute party will write output data back to Swift when the protocol completes.
 
 [TODO] -- determine a sensible way to map selected datasets to input relations in workflow.
         
