@@ -6,18 +6,6 @@ execution is detailed below.
 ### 1. User submits workflow.
 
 Conclave jobs are dispatched via Conclave-Web. A user simply identifies the Swift endpoints for the data that they would like to compute over, uploads a protocol, and hits Compute. Then, a Conclave Pod will be launched in the appropriate OpenShift project for each dataset in the computation. These pods will communicate throughout the process, and a single compute party will write output data back to Swift when the protocol completes.
-
-[TODO] -- determine a sensible way to map selected datasets to input relations in workflow.
-        
-        - If we autopopulate the column definitions and calls to create(), then we'll have to assume that the 
-        user knows the name that will be given to the variable that stores each Create node, as well as the names
-        of the columns in it's corresponding dataset. 
-        
-        - On the other hand, if we leave the defCol() and create() calls to the user, then we'll need to be able
-        to map each input dataset to each list of defCol() functions (that list defines a dataset). 
-        
-        - Note than in either scenario, the user will be assumed to know the names of every column for each 
-        dataset.
         
 ### 2. Workflow is verified by each organization's policy engine.
 
