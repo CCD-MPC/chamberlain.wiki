@@ -21,4 +21,4 @@ Obliv-C makes writing MPC workflows for two-party MPC very simple for developers
 
 ### JIFF
 
-[JIFF](https://github.com/multiparty/jiff) 
+[JIFF](https://github.com/multiparty/jiff) is a Client/Server Javascript library for building MPC applications. In C2D, a Jiff server is automatically created for each computation on an OpenShift project chosen by the data contributors.
