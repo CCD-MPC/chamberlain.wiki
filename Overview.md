@@ -1,7 +1,7 @@
 A User dispatches computations by submitting a **workflow** to Conclave-Web. A high-level summary of the protocol 
 execution is detailed below.
 
-[[/images/ConclaveArchitecture.png]]
+[[/images/C2D_Architecture.png]]
 
 ### 1. User submits workflow.
 
