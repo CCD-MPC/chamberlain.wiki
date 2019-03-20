@@ -25,7 +25,7 @@ channel must be established between each pair of Pods.
 [TODO] - introduce containerized jobs with some explanation of microservices architecture or something like that
 
 Each sub-computation will be dispatched as a Job running on a containerized backend. Thus, each organization will
-be provided with images for Python3.6, PySpark, and Obliv-C (more to come as Conclave adopts additional backends).
+be provided with images for Python3.6, PySpark, JIFF, and Obliv-C (more to come as Conclave adopts additional backends).
 
 __Note on permissions__ -- Conclave-Web is only able to launch Pods on an organization's OpenShift project via 
 Service Accounts. Therefore, each organization is expected to provide Conclave-Web with a Service Account token 
@@ -36,8 +36,7 @@ will be conditional on approval by the organization's policy engine.
 
 Intermediate data for sub-computations will be read from and written to a Swift volume controlled by the 
 corresponding data holder. Read operations must first be written to the container performing the computation,
-and write operations will be written to the same Swift volume that the orginal data was read from. All intermediate
-data is destroyed by the Conclave Pod when the computation terminates.
+and write operations will be written to the same Swift volume that the orginal data was read from. All intermediate data is destroyed by the Conclave Pod when the computation terminates.
 
 ### 5.  When the computation is finished, output is written to a Swift volume that the User can access.
 
