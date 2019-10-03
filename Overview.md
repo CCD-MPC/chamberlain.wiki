@@ -10,7 +10,7 @@ execution is detailed below.
 [[/images/ccd-one.png]]
 
 Conclave jobs are dispatched via chamberlain. How workflows and the submit API are structured is detailed in 
-the [Workflows] section.
+the [[Workflows]] section.
 
 A user simply identifies the Swift endpoints for the data that 
 they would like to compute over, uploads a protocol, and hits Compute. Then, a Conclave Pod will be launched 
