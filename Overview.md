@@ -5,18 +5,26 @@ A User dispatches computations by submitting a **workflow** to
 [chamberlain](https://github.com/cici-conclave/chamberlain). A high-level summary of the protocol 
 execution is detailed below.
 
-#### 1. User submits workflow.
+#### 1. User submits workflow
 
 [[/images/ccd-one.png]]
 
 Conclave jobs are dispatched via chamberlain. How workflows and the submit API are structured is detailed in 
-the [[Workflows]] section.
+the [[API]] section.
 
-A user simply identifies the Swift endpoints for the data that 
-they would like to compute over, uploads a protocol, and hits Compute. Then, a Conclave Pod will be launched 
-in the appropriate OpenShift project for each dataset in the computation. These pods will communicate throughout 
-the process, and a single compute party will write output data back to Swift when the protocol completes.
-        
+
+#### 2. chamberlain generates pods for the workflow and dispatches them
+
+[[/images/ccd-two.png]]
+
+For each Swift/Dataverse endpoint in the submitted workflow, chamberlain generates a single pod and launches 
+it in the namespace corresponding to the endpoint's data owner. All the pods in a single workflow are configured
+by chamberlain such that they can open TCP connections to one another and execute the computation.
+
+
+#### 3. Pods are launched and pull data from designated object store
+
+
         
 ### 2. Workflow is verified by each organization's policy engine.
 

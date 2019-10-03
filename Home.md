@@ -19,7 +19,7 @@ Navigate this wiki:
 2. [[Definitions]]
 3. Protocol Overview
     - [[Queries]]
-    - [[Workflows]]
+    - [[API]]
 4. Architecture
     - [[Overview]]
     - [[Backends]]
