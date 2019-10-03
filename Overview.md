@@ -1,11 +1,22 @@
-A User dispatches computations by submitting a **workflow** to Conclave-Web. A high-level summary of the protocol 
+CCD has two components - a web server for managing and orchestrating workflows which resides in a single OpenShift
+project, and a variable number of separate OpenShift projects which represent data contributors to the CCD system.
+
+A User dispatches computations by submitting a **workflow** to 
+[chamberlain](https://github.com/cici-conclave/chamberlain). A high-level summary of the protocol 
 execution is detailed below.
 
-[[/images/C2D_Architecture.png]]
+#### 1. User submits workflow.
 
-### 1. User submits workflow.
+[[/images/ccd-one.png]]
 
-Conclave jobs are dispatched via Conclave-Web. A user simply identifies the Swift endpoints for the data that they would like to compute over, uploads a protocol, and hits Compute. Then, a Conclave Pod will be launched in the appropriate OpenShift project for each dataset in the computation. These pods will communicate throughout the process, and a single compute party will write output data back to Swift when the protocol completes.
+Conclave jobs are dispatched via chamberlain. How workflows and the submit API are structured is detailed in 
+the [Workflows] section.
+
+A user simply identifies the Swift endpoints for the data that 
+they would like to compute over, uploads a protocol, and hits Compute. Then, a Conclave Pod will be launched 
+in the appropriate OpenShift project for each dataset in the computation. These pods will communicate throughout 
+the process, and a single compute party will write output data back to Swift when the protocol completes.
+        
         
 ### 2. Workflow is verified by each organization's policy engine.
 
