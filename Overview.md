@@ -22,44 +22,30 @@ it in the namespace corresponding to the endpoint's data owner. All the pods in 
 by chamberlain such that they can open TCP connections to one another and execute the computation.
 
 
-#### 3. Pods are launched and pull data from designated object store
+#### 3. Each pod pulls its data from designated object store
+
+[[/images/ccd-three.png]]
+
+Each pod is mounted with its own data store configuration details from the namespace in which it is running. Note 
+that these details are only visible within the namespace hosting the pod, so they are not viewable by chamberlain 
+at any point. Each pod uses these configuration details to authenticate against Swift / DV and download its input
+data (along with the policy corresponding to that data) onto an emptyDir volume mounted on the pod.
 
 
-        
-### 2. Workflow is verified by each organization's policy engine.
+#### 4. Workflow is verified against each organization's policy engine, computation begins
 
-[TODO] - detail exactly how policy engine works after we build it.
+[[/images/ccd-four.png]]
 
-Every participating OpenShift project is assumed to have supplied a policy detailing exactly which kind of 
-workflows they will allow over their data. Once a workflow is submitted to Conclave-Web, it is verified by each 
-OpenShift project's policy engine before it is dispatched. If a workflow is rejected, the job is aborted and the
-user is notified.
+The pods connect to one another, exchange policies for their data, and verify each policy against the policy engine. 
+The policy engine itself is described in detail in the [[Repositories]] section. It the workflow is verified by 
+every policy, then the computation begins. If, however, the workflow is rejected by any individual policy, the 
+computation terminates and all pods disconnect.
 
-### 3. If both policy engines approve, a Conclave Pod (CC) is spawned on each organization's OpenShift project.
+If verified, the submitted workflow will be decomposed by conclave into a series of local and MPC computations,
+which will then be executed in the appropriate order.
 
-Within each Conclave Pod, the submitted workflow will be decomposed into a series of local and MPC computations,
-which will then be executed in the appropriate order. As communication is necessary for MPC jobs, a communication
-channel must be established between each pair of Pods.
+#### 5.  When the computation is finished, output is written to a Swift volume that is accessible by chamberlain
 
-[TODO] - introduce containerized jobs with some explanation of microservices architecture or something like that
+[[/images/ccd-five.png]]
 
-Each sub-computation will be dispatched as a Job running on a containerized backend. Thus, each organization will
-be provided with images for Python3.6, PySpark, JIFF, and Obliv-C (more to come as Conclave adopts additional backends).
-
-__Note on permissions__ -- Conclave-Web is only able to launch Pods on an organization's OpenShift project via 
-Service Accounts. Therefore, each organization is expected to provide Conclave-Web with a Service Account token 
-that can be used to launch Conclave Pods on their project. Note also that the permissions granted by this token 
-will be conditional on approval by the organization's policy engine. 
-
-### 4. Intermediate data is read & written from each organization's Swift volume.
-
-Intermediate data for sub-computations will be read from and written to a Swift volume controlled by the 
-corresponding data holder. Read operations must first be written to the container performing the computation,
-and write operations will be written to the same Swift volume that the orginal data was read from. All intermediate data is destroyed by the Conclave Pod when the computation terminates.
-
-### 5.  When the computation is finished, output is written to a Swift volume that the User can access.
-
-The User is assumed to have provided Conclave-Web with a Swift endpoint where the output data can be accessed.
-When the computation terminates, the output data is written to this endpoint and the User retrieves the written
-data.
- 
+A single party writes the output to a Swift volume which can then be retrieved by the user via the return_output API.
