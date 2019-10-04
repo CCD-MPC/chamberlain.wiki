@@ -19,7 +19,7 @@ API is detailed in the [[API]] section.
 
 For each Swift/Dataverse endpoint in the submitted workflow, chamberlain generates a single pod and launches 
 it in the namespace corresponding to the endpoint's data owner. All the pods in a single workflow are configured
-by chamberlain such that they can open TCP connections to one another and execute the computation.
+by chamberlain such that they can establish TCP connections to one another and execute the computation.
 
 
 #### 3. Each pod pulls its data from designated object store

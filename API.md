@@ -1,4 +1,4 @@
-#### `<chamberlain_url>/api/submit`
+### `<chamberlain_url>/api/submit`
 
 Submit a CCD job. The JSON schema is as follows:
 
@@ -16,12 +16,12 @@ Submit a CCD job. The JSON schema is as follows:
 	},
 	"data": 
 	{
-		"endpoints": [<list of endpoints>]
+		"endpoints": ["<list of endpoints>"]
 	}
 }
 ```
 
-Each endpoint can either represent data stored on Swift or Dataverse, and the syntax for each is different:
+Each endpoint can either represent data stored on Swift or Dataverse, and the syntax for each is as follows:
 
 ##### Swift endpoint syntax:
 
@@ -61,24 +61,24 @@ Each endpoint can either represent data stored on Swift or Dataverse, and the sy
 	{
 		"endpoints":
 		[
-			{
-				"backend": "dataverse",
-                "alias": "tdv",
-                "doi": "doi:10.7910/DVN/EG4TGL",
-                "fileName": "in1.tab"
-            },
-			{
-				"backend": "swift",
-                "containerName": "p-test-two",
-                "fileName": "in2.csv"
-            }
+           {
+            "backend": "dataverse",
+            "alias": "tdv",
+            "doi": "doi:10.7910/DVN/EG4TGL",
+            "fileName": "in1.tab"
+           },
+           {
+            "backend": "swift",
+            "containerName": "p-test-two",
+            "fileName": "in2.csv"
+           }
 		]
 	}
 }
 ```
 
 
-#### <chamberlain_url>/api/job_status
+### `<chamberlain_url>/api/job_status`
 
 Check on the status of a given CCD job. 
 
@@ -90,7 +90,7 @@ Check on the status of a given CCD job.
 
 Chamberlain will return whether the job is running or completed.
 
-#### <chamberlain_url>/api/return_output
+### `<chamberlain_url>/api/return_output`
 
 Return the output of a given CCD job.
 
