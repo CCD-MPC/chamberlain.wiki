@@ -24,8 +24,8 @@ Populate this file with the Swift and/or DV credentials for where you will be st
 information will **only** be stored within your own namespace and will never be accessible by chamberlain or any
 other participant in the system.
 
-Once this file is populated, run `./redeploy_client.sh`. This will create the necessary config maps in your namespace
-to run CCD jobs. 
+Once this file is populated, log into your OpenShift namespace and run `./redeploy_client.sh`. This will create the 
+necessary config maps in your namespace to run CCD jobs. 
 
 You will also need to contact your system administrator to create service accounts which will allow the CCD server to
 launch conclave pods in your namespace. Specifically, your administrator will need to run the following:
@@ -36,5 +36,5 @@ oc policy add-role-to-user edit system:serviceaccount:<ccd-host-namespace>:cw-sv
 
 #### To install as a CCD server
 
-Just run `./redeploy_client.sh`. This will launch a chamberlain pod with everything configured to listen for incoming 
-jobs.
+Just run `./redeploy_client.sh` while logged into the OpenShift namespace where you'd like this project to live. This 
+will launch a chamberlain pod with everything configured to listen for incoming jobs.
