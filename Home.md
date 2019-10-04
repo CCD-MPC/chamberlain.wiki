@@ -7,7 +7,7 @@ This project aims to provide OpenShift projects with a simple interface to perfo
  during the computation. Additionally, data owners are able to provide specific policy constraints that describe 
  exactly which kinds of computations may be performed.
 
-At it's core, CCD is an implementation of [Conclave](https://github.com/multiparty/conclave), 
+At it's core, CCD is an implementation of [conclave](https://github.com/multiparty/conclave), 
 a relational query compiler for MPC workflows. Conclave automatically transforms SQL-like queries into a series 
 of local and secure computations such that as little secure computation is done as possible. In doing so, 
 Conclave is able to, in certain cases, scale to realistically-sized datasets while still delivering the security
@@ -18,9 +18,12 @@ Navigate this wiki:
 
 1. Introduction
     - [[Overview]]
+    - [[Installation]]
+    - [[Repositories]]
 2. Protocols
     - [[Definitions]]
     - [[Queries]]
+    - [[Workflows]]
     - [[API]]
     - [[Backends]]
 3. [[Contributing]]
