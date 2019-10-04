@@ -1,5 +1,3 @@
-This section will briefly explain each repository in the CCD system.
-
 #### [chamberlain](https://github.com/CCD-MPC/chamberlain)
 
 Chamberlain acts as a web-server and orchestrator for CCD jobs. When a job is submitted via the `submit` API,
@@ -29,4 +27,4 @@ Catechism stores all Dockerfiles related to CCD deployment.
 
 #### [curia](https://github.com/CCD-MPC/curia)
 
-Curia houses all utilities for handling data to and from remote object stores (Swift and Dataverse).
+Curia houses utilities for handling data to and from remote object stores (Swift and Dataverse).

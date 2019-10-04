@@ -9,8 +9,8 @@ execution is detailed below.
 
 [[/images/ccd-one.png]]
 
-Conclave jobs are dispatched via chamberlain. How workflows and the `submit` API are structured is detailed in 
-the [[API]] section.
+Conclave jobs are dispatched via chamberlain. Workflows are detailed in the [[Workflows]] section, and the `submit` 
+API is detailed in the [[API]] section.
 
 
 #### 2. chamberlain generates pods for the workflow and dispatches them
