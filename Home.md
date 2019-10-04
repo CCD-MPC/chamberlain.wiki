@@ -15,14 +15,14 @@ Conclave is able to, in certain cases, scale to realistically-sized datasets whi
 
 Navigate this wiki:
 
-1. [[Installation]]
-2. [[Definitions]]
-3. Protocol Overview
+
+1. Introduction
+    - [[Overview]]
+2. Protocols
+    - [[Definitions]]
     - [[Queries]]
     - [[API]]
-4. Architecture
-    - [[Overview]]
     - [[Backends]]
-5. [[Contributing]]
+3. [[Contributing]]
 
 

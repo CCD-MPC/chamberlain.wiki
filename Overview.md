@@ -2,14 +2,14 @@ CCD has two components - a web server for managing and orchestrating workflows w
 project, and a variable number of separate OpenShift projects which represent data contributors to the CCD system.
 
 A User dispatches computations by submitting a **workflow** to 
-[chamberlain](https://github.com/cici-conclave/chamberlain). A high-level summary of the protocol 
+[chamberlain](https://github.com/CCD-MPC/chamberlain). A high-level summary of the protocol 
 execution is detailed below.
 
 #### 1. User submits workflow
 
 [[/images/ccd-one.png]]
 
-Conclave jobs are dispatched via chamberlain. How workflows and the submit API are structured is detailed in 
+Conclave jobs are dispatched via chamberlain. How workflows and the `submit` API are structured is detailed in 
 the [[API]] section.
 
 
@@ -48,4 +48,4 @@ which will then be executed in the appropriate order.
 
 [[/images/ccd-five.png]]
 
-A single party writes the output to a Swift volume which can then be retrieved by the user via the return_output API.
+A single party writes the output to a Swift volume which can then be retrieved by the user via the `return_output` API.
