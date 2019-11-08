@@ -5,6 +5,7 @@ Submit a CCD job. The JSON schema is as follows:
 ```json
 
 {
+    "uid": "<Openshift UID>",
 	"protocol": 
 	{
 		"data": "<b64 encoded string of workflow>",
@@ -20,6 +21,18 @@ Submit a CCD job. The JSON schema is as follows:
 	}
 }
 ```
+
+To launch a workflow, then, you could do something like the following:
+```bash
+curl -X POST -H "Content-Type: application/json" 
+-d @<json_file>.json <chamberlain_url>/api/submit
+```
+The `<chamberlain_url>` in the above command is automatically created with the `redeploy_server.sh` script, so just
+populate that field with whatever URL you see in your Openshift dashboard when you create chamberlain.
+
+* Note that the `uid` field can be populated with anything at this point. It is intended to be used for billing in 
+the future, but this hasn't been built out yet on the cluster side. The only thing that is important is that the 
+field exists.
 
 Each endpoint can either represent data stored on Swift or Dataverse, and the syntax for each is as follows:
 

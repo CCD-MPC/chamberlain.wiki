@@ -36,5 +36,5 @@ oc policy add-role-to-user edit system:serviceaccount:<ccd-host-namespace>:cw-sv
 
 #### To install as a CCD server
 
-Just run `./redeploy_client.sh` while logged into the OpenShift namespace where you'd like this project to live. This 
-will launch a chamberlain pod with everything configured to listen for incoming jobs.
+Just run `./redeploy_server.sh` while logged into the OpenShift namespace where you'd like this project to live. This 
+will launch a chamberlain pod in that namespace with everything configured to listen for incoming jobs.

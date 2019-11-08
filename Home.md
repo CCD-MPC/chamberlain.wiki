@@ -19,6 +19,7 @@ Navigate this wiki:
     - [[Overview]]
     - [[Installation]]
     - [[Repositories]]
+    - [[Current Issues]]
 2. Protocols
     - [[Definitions]]
     - [[Queries]]
