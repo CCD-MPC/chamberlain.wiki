@@ -26,9 +26,19 @@ Where:
     expected to match the names of columns present in the input dataset.
     - **aggregated_column_name**: The name of the column that will be aggregated over.
     - **aggregator**: A string that identifies the type of aggregation being performed. 
-    Conclave supports the following aggregation types: "sum", "count", "mean", "std_dev"
+    Conclave supports the following aggregation types: "sum", "mean", "std_dev"
     - **output_column_name**: If the user wants to rename the output column to identify it as having been aggregated 
-    over, the new name can be passed with this argument. [TODO: modify lang.py to make this an optional argument]
+    over, the new name can be passed with this argument. 
+    - **Returns**: An Aggregate node.
+    
+2. **aggregate_count()**: aggregate over a column in a dataset.
+    - **Syntax**: aggregate(*input_node*, *output_name*, *group_column_names*,*output_column_name*)
+    - **input_node**: The node being used as input to the query.
+    - **output_name**: A string to identify the query. This is used internally by Conclave to keep track of nodes.
+    - **group_col_names**: A list of column names that will serve as key columns for the query. The column names are 
+    expected to match the names of columns present in the input dataset.
+    - **output_column_name**: If the user wants to rename the output column to identify it as having been aggregated 
+    over, the new name can be passed with this argument.
     - **Returns**: An Aggregate node.
 
 3. **project()**: select a list of columns from a dataset.
