@@ -25,8 +25,8 @@ Where:
     - **group_col_names**: A list of column names that will serve as key columns for the query. The column names are 
     expected to match the names of columns present in the input dataset.
     - **aggregated_column_name**: The name of the column that will be aggregated over.
-    - **aggregator**: A string that identifies the type of aggregation being performed. Conclave currently only 
-    supports addition, represented as '+'.
+    - **aggregator**: A string that identifies the type of aggregation being performed. 
+    Conclave supports the following aggregation types: "sum", "count", "mean", "std_dev"
     - **output_column_name**: If the user wants to rename the output column to identify it as having been aggregated 
     over, the new name can be passed with this argument. [TODO: modify lang.py to make this an optional argument]
     - **Returns**: An Aggregate node.
